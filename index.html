@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shilpa Devanand — Cybersecurity Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #080E1C;
+    --navy2:   #0D1A2E;
+    --navy3:   #112240;
+    --teal:    #00C9A7;
+    --teal2:   #00897B;
+    --white:   #EFF6FF;
+    --muted:   #8892A4;
+    --border:  rgba(255,255,255,0.07);
+    --card:    rgba(255,255,255,0.03);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN */
+  body::after {
+    content:'';
+    position:fixed; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:9999; opacity:.35;
+  }
+
+  /* ── NAV ─────────────────────────────────── */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:18px 48px;
+    display:flex; justify-content:space-between; align-items:center;
+    background:rgba(8,14,28,.88);
+    backdrop-filter:blur(24px);
+    border-bottom:1px solid var(--border);
+    transition: padding .3s;
+  }
+
+  .logo {
+    font-family:'Cormorant Garamond',serif;
+    font-size:20px; font-weight:600;
+    color:var(--white); text-decoration:none;
+    letter-spacing:.04em;
+  }
+  .logo span { color:var(--teal); font-style:italic; }
+
+  .nav-links { display:flex; gap:36px; list-style:none; }
+  .nav-links a {
+    font-size:12px; font-weight:500;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:var(--muted); text-decoration:none;
+    transition:color .2s;
+  }
+  .nav-links a:hover { color:var(--teal); }
+
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; }
+  .hamburger span { display:block; width:22px; height:1.5px; background:var(--white); transition:.3s; }
+
+  .mobile-menu {
+    display:none; position:fixed; inset:0;
+    background:rgba(8,14,28,.97); z-index:99;
+    flex-direction:column; align-items:center; justify-content:center; gap:40px;
+  }
+  .mobile-menu.open { display:flex; }
+  .mobile-menu a {
+    font-family:'Cormorant Garamond',serif;
+    font-size:40px; font-weight:600;
+    color:var(--white); text-decoration:none; transition:color .2s;
+  }
+  .mobile-menu a:hover { color:var(--teal); }
+  .close-btn { position:absolute; top:24px; right:32px; background:none; border:none; color:var(--white); font-size:28px; cursor:pointer; }
+
+  /* ── HERO ────────────────────────────────── */
+  .hero {
+    min-height:100vh;
+    display:grid; place-items:center;
+    padding:120px 48px 80px;
+    position:relative; overflow:hidden;
+  }
+
+  .hero-bg {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 70% 60% at 70% 50%, rgba(0,201,167,.07) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 40% at 15% 80%, rgba(0,137,123,.05) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 85% 15%, rgba(0,201,167,.04) 0%, transparent 55%);
+  }
+
+  /* subtle dot grid */
+  .hero-dots {
+    position:absolute; inset:0;
+    background-image: radial-gradient(rgba(0,201,167,.15) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 60% 80% at 70% 50%, black 0%, transparent 75%);
+  }
+
+  .hero-inner {
+    position:relative; z-index:1;
+    max-width:1100px; width:100%;
+    display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+  }
+
+  .hero-left {}
+
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(0,201,167,.08);
+    border:1px solid rgba(0,201,167,.18);
+    border-radius:100px; padding:5px 14px;
+    font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:28px;
+    animation: up .6s ease both;
+  }
+  .dot-live { width:6px; height:6px; background:var(--teal); border-radius:50%; animation:pulse 2s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.7)} }
+
+  .hero h1 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(48px,6.5vw,88px);
+    font-weight:700; line-height:1.0;
+    letter-spacing:-.02em;
+    margin-bottom:24px;
+    animation: up .7s ease .1s both;
+  }
+  .hero h1 .line2 { color:var(--teal); font-style:italic; }
+
+  .hero-desc {
+    font-size:clamp(14px,1.6vw,17px);
+    color:var(--muted); line-height:1.75;
+    margin-bottom:36px;
+    animation: up .7s ease .2s both;
+  }
+
+  .hero-ctas {
+    display:flex; gap:14px; flex-wrap:wrap;
+    animation: up .7s ease .3s both;
+  }
+
+  .btn {
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Manrope',sans-serif;
+    font-size:13px; font-weight:600;
+    padding:13px 26px; border-radius:8px;
+    text-decoration:none; transition:all .2s;
+    letter-spacing:.02em;
+  }
+  .btn-primary { background:var(--teal); color:var(--navy); }
+  .btn-primary:hover { background:#1EDED8; transform:translateY(-2px); box-shadow:0 8px 28px rgba(0,201,167,.3); }
+  .btn-ghost { background:transparent; color:var(--white); border:1px solid var(--border); }
+  .btn-ghost:hover { border-color:rgba(0,201,167,.4); color:var(--teal); transform:translateY(-2px); }
+
+  .hero-right {
+    animation: up .8s ease .4s both;
+  }
+
+  .stats-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px; padding:36px;
+    display:grid; grid-template-columns:1fr 1fr; gap:32px;
+  }
+
+  .stat { }
+  .stat-num {
+    font-family:'Cormorant Garamond',serif;
+    font-size:48px; font-weight:700;
+    color:var(--teal); line-height:1;
+    margin-bottom:6px;
+  }
+  .stat-label { font-size:12px; color:var(--muted); line-height:1.4; }
+  .stat-desc { font-size:11px; color:rgba(136,146,164,.6); margin-top:2px; }
+
+  .hero-tags {
+    display:flex; flex-wrap:wrap; gap:8px; margin-top:28px;
+  }
+  .hero-tag {
+    font-size:11px; font-weight:500;
+    background:rgba(255,255,255,.05);
+    border:1px solid var(--border);
+    border-radius:100px; padding:5px 12px;
+    color:var(--muted);
+  }
+
+  @keyframes up {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── SECTIONS COMMON ─────────────────────── */
+  section { padding:100px 48px; position:relative; z-index:1; }
+
+  .container { max-width:1100px; margin:0 auto; }
+
+  .sec-eyebrow {
+    font-size:11px; font-weight:700;
+    letter-spacing:.14em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:12px;
+  }
+  .sec-title {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(34px,4.5vw,52px);
+    font-weight:700; line-height:1.1;
+    margin-bottom:14px;
+  }
+  .sec-sub {
+    color:var(--muted); font-size:15px; line-height:1.7;
+    max-width:520px; margin-bottom:56px;
+  }
+
+  .reveal { opacity:0; transform:translateY(32px); transition:opacity .65s ease, transform .65s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ── SKILLS ──────────────────────────────── */
+  .skills-section { background:var(--navy2); }
+
+  .skills-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:20px;
+  }
+
+  .skill-card {
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--border);
+    border-radius:16px; padding:28px 28px 24px;
+    transition:border-color .25s, transform .25s, box-shadow .25s;
+    position:relative; overflow:hidden;
+  }
+  .skill-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, var(--teal), transparent);
+    opacity:0; transition:opacity .25s;
+  }
+  .skill-card:hover { border-color:rgba(0,201,167,.25); transform:translateY(-4px); box-shadow:0 12px 40px rgba(0,0,0,.35); }
+  .skill-card:hover::before { opacity:1; }
+
+  .skill-icon { font-size:28px; margin-bottom:16px; }
+  .skill-name { font-size:14px; font-weight:600; color:var(--white); margin-bottom:12px; letter-spacing:.02em; }
+
+  .skill-tags { display:flex; flex-wrap:wrap; gap:6px; }
+  .skill-tag {
+    font-size:10px; font-weight:500;
+    background:rgba(0,201,167,.08);
+    border:1px solid rgba(0,201,167,.15);
+    color:rgba(0,201,167,.8);
+    border-radius:100px; padding:3px 10px;
+  }
+
+  /* ── EXPERIENCE ──────────────────────────── */
+  .exp-timeline { display:grid; gap:20px; max-width:860px; }
+
+  .exp-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px; padding:32px 36px;
+    transition:border-color .25s, box-shadow .25s;
+    position:relative;
+  }
+  .exp-card::after {
+    content:'';
+    position:absolute; left:0; top:20%; bottom:20%; width:2px;
+    background:linear-gradient(to bottom, var(--teal), transparent);
+    border-radius:0 2px 2px 0;
+    opacity:0; transition:opacity .25s;
+  }
+  .exp-card:hover { border-color:rgba(0,201,167,.2); box-shadow:0 8px 40px rgba(0,0,0,.3); }
+  .exp-card:hover::after { opacity:1; }
+
+  .exp-top {
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:16px; flex-wrap:wrap; margin-bottom:4px;
+  }
+  .exp-role {
+    font-family:'Cormorant Garamond',serif;
+    font-size:22px; font-weight:600; color:var(--white);
+  }
+  .exp-date {
+    font-size:11px; font-weight:600;
+    background:rgba(255,255,255,.07);
+    border:1px solid var(--border);
+    border-radius:100px; padding:4px 12px;
+    color:var(--muted); white-space:nowrap;
+    letter-spacing:.04em;
+  }
+  .exp-co { font-size:13px; font-weight:600; color:var(--teal); margin-bottom:2px; }
+  .exp-loc { font-size:12px; color:var(--muted); margin-bottom:20px; }
+
+  .exp-bullets { list-style:none; display:grid; gap:9px; }
+  .exp-bullets li {
+    font-size:13.5px; color:var(--muted); line-height:1.65;
+    padding-left:18px; position:relative;
+  }
+  .exp-bullets li::before { content:'›'; position:absolute; left:0; color:var(--teal); font-size:16px; top:-1px; }
+  .exp-bullets li strong { color:var(--white); font-weight:600; }
+
+  /* ── EDUCATION ───────────────────────────── */
+  .edu-section { background:var(--navy2); }
+  .edu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+
+  .edu-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px; padding:32px;
+    transition:border-color .25s, transform .25s;
+  }
+  .edu-card:hover { border-color:rgba(0,201,167,.25); transform:translateY(-3px); }
+
+  .edu-icon { font-size:32px; margin-bottom:16px; }
+  .edu-degree {
+    font-family:'Cormorant Garamond',serif;
+    font-size:20px; font-weight:600;
+    color:var(--white); line-height:1.2; margin-bottom:6px;
+  }
+  .edu-school { font-size:13px; font-weight:600; color:var(--teal); margin-bottom:4px; }
+  .edu-dates { font-size:12px; color:var(--muted); }
+
+  /* CERTIFICATIONS */
+  .cert-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:40px; }
+
+  .cert-card {
+    background:rgba(0,201,167,.05);
+    border:1px solid rgba(0,201,167,.12);
+    border-radius:12px; padding:20px 24px;
+    transition:all .2s;
+  }
+  .cert-card:hover { background:rgba(0,201,167,.08); border-color:rgba(0,201,167,.25); transform:translateY(-2px); }
+  .cert-card.placeholder { opacity:.45; border-style:dashed; }
+
+  .cert-name { font-size:13px; font-weight:600; color:var(--white); margin-bottom:4px; }
+  .cert-issuer { font-size:11px; color:var(--muted); }
+
+  /* ── TESTIMONIALS ────────────────────────── */
+  .testimonials-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:20px; }
+
+  .testi-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px; padding:32px;
+    transition:border-color .25s, transform .25s;
+    position:relative;
+  }
+  .testi-card:hover { border-color:rgba(0,201,167,.2); transform:translateY(-3px); }
+
+  .quote-mark {
+    font-family:'Cormorant Garamond',serif;
+    font-size:64px; color:var(--teal); opacity:.25;
+    line-height:.8; margin-bottom:8px;
+  }
+  .testi-text {
+    font-size:14px; color:var(--muted); line-height:1.75;
+    font-style:italic; margin-bottom:20px;
+  }
+  .testi-author { font-size:13px; font-weight:600; color:var(--white); }
+  .testi-role { font-size:11px; color:var(--teal); margin-top:2px; }
+
+  .testi-card.placeholder .testi-text { opacity:.4; }
+  .testi-card.placeholder .testi-author { opacity:.4; }
+
+  /* ── CONTACT ─────────────────────────────── */
+  .contact-section {
+    text-align:center;
+    background:linear-gradient(180deg, transparent 0%, rgba(0,201,167,.04) 100%);
+    border-top:1px solid var(--border);
+  }
+  .contact-section .sec-sub { margin:0 auto 40px; }
+
+  .contact-links { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+  /* ── FOOTER ──────────────────────────────── */
+  footer {
+    padding:28px 48px;
+    border-top:1px solid var(--border);
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:12px;
+    position:relative; z-index:1;
+  }
+  footer p { font-size:12px; color:var(--muted); }
+
+  /* ── RESPONSIVE ──────────────────────────── */
+  @media(max-width:900px){
+    .hero-inner { grid-template-columns:1fr; gap:48px; }
+    .hero-right { order:-1; }
+    .stats-card { grid-template-columns:1fr 1fr; }
+  }
+
+  @media(max-width:640px){
+    nav { padding:16px 24px; }
+    .nav-links { display:none; }
+    .hamburger { display:flex; }
+    .hero { padding:90px 24px 60px; }
+    section { padding:70px 24px; }
+    footer { padding:20px 24px; flex-direction:column; text-align:center; }
+    .exp-card { padding:24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Shilpa <span>Devanand</span></a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" onclick="toggleMenu()">✕</button>
+  <a href="#skills" onclick="toggleMenu()">Skills</a>
+  <a href="#experience" onclick="toggleMenu()">Experience</a>
+  <a href="#education" onclick="toggleMenu()">Education</a>
+  <a href="#testimonials" onclick="toggleMenu()">Testimonials</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge"><div class="dot-live"></div>Open to Opportunities · NYC</div>
+      <h1>Cybersecurity<br><span class="line2">Marketing</span><br>Professional</h1>
+      <p class="hero-desc">B2B SaaS marketing specialist with 3+ years in enterprise cybersecurity — translating complex security products into compelling stories that move CISOs, IT/SecOps teams, and enterprise buyers to act.</p>
+      <div class="hero-ctas">
+        <a href="mailto:shilpadevanand21@gmail.com" class="btn btn-primary">Get in Touch</a>
+        <a href="https://linkedin.com/in/shilpa-devanand" target="_blank" class="btn btn-ghost">LinkedIn →</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="stats-card">
+        <div class="stat">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years in Cybersecurity Marketing</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Co-marketing Campaigns Led</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">25%</div>
+          <div class="stat-label">Email Open Rate Lift Achieved</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">10K+</div>
+          <div class="stat-label">Enterprise Contacts Scaled</div>
+        </div>
+      </div>
+      <div class="hero-tags">
+        <span class="hero-tag">IAM / Cybersecurity</span>
+        <span class="hero-tag">GTM Strategy</span>
+        <span class="hero-tag">Field Marketing</span>
+        <span class="hero-tag">Partner Co-marketing</span>
+        <span class="hero-tag">CISO Personas</span>
+        <span class="hero-tag">HubSpot · Salesforce</span>
+        <span class="hero-tag">MBA · CS Degree</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="container">
+    <div class="sec-eyebrow">Core Competencies</div>
+    <div class="sec-title">What I bring<br>to the table</div>
+    <p class="sec-sub">A rare combination of cybersecurity domain knowledge, enterprise marketing execution, and technical fluency.</p>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">🎯</div>
+        <div class="skill-name">Field & Partner Marketing</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Co-marketing</span>
+          <span class="skill-tag">Partner Activations</span>
+          <span class="skill-tag">Executive Roundtables</span>
+          <span class="skill-tag">Webinars</span>
+          <span class="skill-tag">Joint Events</span>
+          <span class="skill-tag">Ecosystem Management</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📣</div>
+        <div class="skill-name">Product Marketing</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Positioning & Messaging</span>
+          <span class="skill-tag">Buyer Personas</span>
+          <span class="skill-tag">Competitive Analysis</span>
+          <span class="skill-tag">GTM Launches</span>
+          <span class="skill-tag">Sales Enablement</span>
+          <span class="skill-tag">A/B Testing</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🔒</div>
+        <div class="skill-name">Security Domain Expertise</div>
+        <div class="skill-tags">
+          <span class="skill-tag">IAM</span>
+          <span class="skill-tag">CISO Personas</span>
+          <span class="skill-tag">IT/SecOps Buyers</span>
+          <span class="skill-tag">Enterprise Security</span>
+          <span class="skill-tag">SaaS Cybersecurity</span>
+          <span class="skill-tag">Security Buyer Journey</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Pipeline & Sales Alignment</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Lead Routing</span>
+          <span class="skill-tag">SDR Collaboration</span>
+          <span class="skill-tag">Speed-to-Lead</span>
+          <span class="skill-tag">Funnel Reporting</span>
+          <span class="skill-tag">ABM</span>
+          <span class="skill-tag">Pipeline Accountability</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📧</div>
+        <div class="skill-name">Lifecycle & Demand Gen</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Email Marketing</span>
+          <span class="skill-tag">Nurture Sequences</span>
+          <span class="skill-tag">Marketing Automation</span>
+          <span class="skill-tag">Segmentation</span>
+          <span class="skill-tag">CRM Operations</span>
+          <span class="skill-tag">Performance Dashboards</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🛠️</div>
+        <div class="skill-name">Marketing Tools & Analytics</div>
+        <div class="skill-tags">
+          <span class="skill-tag">HubSpot</span>
+          <span class="skill-tag">Salesforce</span>
+          <span class="skill-tag">Marketo</span>
+          <span class="skill-tag">Customer.io</span>
+          <span class="skill-tag">GA4</span>
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Asana</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-eyebrow">Experience</div>
+    <div class="sec-title">Where I've built</div>
+    <p class="sec-sub">A track record of building marketing programs from scratch in cybersecurity SaaS environments.</p>
+
+    <div class="exp-timeline">
+      <div class="exp-card reveal">
+        <div class="exp-top">
+          <div class="exp-role">Strategic Marketing & Program Administrator</div>
+          <div class="exp-date">Nov 2025 – Present</div>
+        </div>
+        <div class="exp-co">2nd Chance Inc</div>
+        <div class="exp-loc">New York, NY · Remote</div>
+        <ul class="exp-bullets">
+          <li>Own end-to-end execution of multi-channel campaigns across email, social, and podcast platforms</li>
+          <li>Build CRM infrastructure and standardized workflows from scratch — reduced missed follow-ups by <strong>40%</strong>, onboarded <strong>50+ partners</strong></li>
+          <li>Develop performance dashboards to track engagement and lead progression for data-driven optimization</li>
+          <li>Coordinate campaign follow-up ensuring leads are routed correctly and progress through the funnel</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-top">
+          <div class="exp-role">Product Marketing Executive</div>
+          <div class="exp-date">Aug 2021 – Mar 2023</div>
+        </div>
+        <div class="exp-co">Cross Identity — B2B IAM Cybersecurity SaaS</div>
+        <div class="exp-loc">Bengaluru, India</div>
+        <ul class="exp-bullets">
+          <li>Led GTM execution for <strong>5+ co-marketing campaigns</strong> and joint webinars with technology-alliance partners targeting CISO audiences</li>
+          <li>Owned end-to-end campaign delivery — from partner briefing through event execution, digital follow-up, and lead routing</li>
+          <li>Built CISO & IT/SecOps persona campaigns — achieved <strong>25% lift in email open rates</strong></li>
+          <li>Scaled HubSpot automation to <strong>10,000+ enterprise contacts</strong>, compressing speed-to-lead for the SDR team</li>
+          <li>Improved CTR by <strong>18%</strong> through systematic A/B testing across subject lines, CTAs, and messaging</li>
+          <li>Conducted competitive analysis to sharpen positioning and build sales enablement materials</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-top">
+          <div class="exp-role">Project Manager</div>
+          <div class="exp-date">Feb – Apr 2021</div>
+        </div>
+        <div class="exp-co">Growth99</div>
+        <div class="exp-loc">Utah, US · Remote</div>
+        <ul class="exp-bullets">
+          <li>Optimized CRM ticketing workflows (Zoho) — reduced issue resolution time by <strong>20%</strong></li>
+          <li>Managed cross-functional delivery for a 4–5 person team, completing projects ahead of schedule</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CERTIFICATIONS -->
+<section id="education" class="edu-section">
+  <div class="container">
+    <div class="sec-eyebrow">Education</div>
+    <div class="sec-title">Academic foundation</div>
+    <p class="sec-sub">A combination of business strategy and technical depth — built for the intersection of marketing and technology.</p>
+
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-degree">MBA, Marketing<br><em style="font-style:italic;font-size:14px;color:var(--muted);">STEM Designated</em></div>
+        <div class="edu-school">New York Institute of Technology</div>
+        <div class="edu-dates">Sep 2023 – May 2025 · New York, NY</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">💻</div>
+        <div class="edu-degree">Bachelor of Science,<br>Computer Science</div>
+        <div class="edu-school">Visvesvaraya Technological University</div>
+        <div class="edu-dates">Sep 2016 – Sep 2020 · India</div>
+      </div>
+    </div>
+
+    <div style="margin-top:60px;">
+      <div class="sec-eyebrow">Certifications</div>
+      <div class="cert-grid reveal">
+        <div class="cert-card placeholder">
+          <div class="cert-name">Add Certification</div>
+          <div class="cert-issuer">e.g. HubSpot Marketing Certification</div>
+        </div>
+        <div class="cert-card placeholder">
+          <div class="cert-name">Add Certification</div>
+          <div class="cert-issuer">e.g. Google Analytics Certification</div>
+        </div>
+        <div class="cert-card placeholder">
+          <div class="cert-name">Add Certification</div>
+          <div class="cert-issuer">e.g. Salesforce Marketing Cloud</div>
+        </div>
+        <div class="cert-card placeholder">
+          <div class="cert-name">Add Certification</div>
+          <div class="cert-issuer">e.g. Product Marketing Alliance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="sec-eyebrow">Testimonials</div>
+    <div class="sec-title">What colleagues say</div>
+    <p class="sec-sub">Recommendations from managers, collaborators, and partners.</p>
+
+    <div class="testimonials-grid">
+      <div class="testi-card placeholder reveal">
+        <div class="quote-mark">"</div>
+        <div class="testi-text">Add a testimonial from a manager or colleague here. Ask a former manager at Cross Identity for a LinkedIn recommendation and paste it here.</div>
+        <div class="testi-author">Colleague Name</div>
+        <div class="testi-role">Title · Company</div>
+      </div>
+      <div class="testi-card placeholder reveal">
+        <div class="quote-mark">"</div>
+        <div class="testi-text">Add a second testimonial here — from a partner contact, cross-functional colleague, or SDR team member you worked closely with.</div>
+        <div class="testi-author">Colleague Name</div>
+        <div class="testi-role">Title · Company</div>
+      </div>
+      <div class="testi-card placeholder reveal">
+        <div class="quote-mark">"</div>
+        <div class="testi-text">A third recommendation adds credibility. Even a short LinkedIn recommendation works well here once you receive one.</div>
+        <div class="testi-author">Colleague Name</div>
+        <div class="testi-role">Title · Company</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="sec-eyebrow">Contact</div>
+    <div class="sec-title">Let's work together</div>
+    <p class="sec-sub">Currently open to full-time marketing roles in B2B cybersecurity SaaS — based in New York City.</p>
+    <div class="contact-links">
+      <a href="mailto:shilpadevanand21@gmail.com" class="btn btn-primary">shilpadevanand21@gmail.com</a>
+      <a href="https://linkedin.com/in/shilpa-devanand" target="_blank" class="btn btn-ghost">LinkedIn Profile →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Shilpa Devanand · New York City, NY</p>
+  <p>+1 (551) 799-3198</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
